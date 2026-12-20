@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "UAP PMI 1326 - Klinik Hewan (25781020)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Koleksi pengujian 10 endpoint API Klinik Hewan + penolakan DELETE 405. Tanpa API key."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "01 - Login Petugas (POST /api/auth/login)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"steve\",\"password\":\"VetSteve#2026\"}" },
+        "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "02 - Cek Sesi Aktif (GET /api/auth/me)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/auth/me", "host": ["{{base_url}}"], "path": ["api", "auth", "me"] }
+      }
+    },
+    {
+      "name": "03 - Cari Pasien Hewan (GET /api/hewan?q=Milo)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/hewan?q=Milo",
+          "host": ["{{base_url}}"],
+          "path": ["api", "hewan"],
+          "query": [{ "key": "q", "value": "Milo" }]
+        }
+      }
+    },
+    {
+      "name": "04 - Tambah Data Hewan (POST /api/hewan)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama_hewan\":\"Luna\",\"jenis\":\"Kucing\",\"umur\":\"10 bulan\",\"nama_pemilik\":\"Ayu Lestari\",\"no_hp\":\"081278901234\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/hewan", "host": ["{{base_url}}"], "path": ["api", "hewan"] }
+      }
+    },
+    {
+      "name": "05 - Detail Hewan & Riwayat (GET /api/hewan/1)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/hewan/1", "host": ["{{base_url}}"], "path": ["api", "hewan", "1"] }
+      }
+    },
+    {
+      "name": "06 - AI Ringkas & Usul Urgensi (POST /api/ai/ringkas)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"keluhan\":\"Dok, si Mochi dari kemarin lemas, tadi pagi muntah sekali setelah makan ikan tetangga.\",\"jenis\":\"Kucing\",\"umur\":\"2 tahun\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/ai/ringkas", "host": ["{{base_url}}"], "path": ["api", "ai", "ringkas"] }
+      }
+    },
+    {
+      "name": "07 - Antrean Aktif Prioritas (GET /api/antrean)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/antrean", "host": ["{{base_url}}"], "path": ["api", "antrean"] }
+      }
+    },
+    {
+      "name": "08 - Daftar Kunjungan Baru (POST /api/kunjungan)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"hewan_id\":1,\"keluhan_asli\":\"Kucing lemas sejak kemarin dan muntah sekali pagi ini.\",\"ringkasan_keluhan\":\"Kucing lemas sejak kemarin dan sempat muntah sekali.\",\"urgensi\":\"sedang\",\"urgensi_ai\":\"sedang\"}"
+        },
+        "url": { "raw": "{{base_url}}/api/kunjungan", "host": ["{{base_url}}"], "path": ["api", "kunjungan"] }
+      }
+    },
+    {
+      "name": "09 - Ubah Status Kunjungan (PATCH /api/kunjungan/5/status)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\":\"diperiksa\"}" },
+        "url": { "raw": "{{base_url}}/api/kunjungan/5/status", "host": ["{{base_url}}"], "path": ["api", "kunjungan", "5", "status"] }
+      }
+    },
+    {
+      "name": "10 - Tolak Hapus Kunjungan 405 (DELETE /api/kunjungan/5)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{base_url}}/api/kunjungan/5", "host": ["{{base_url}}"], "path": ["api", "kunjungan", "5"] }
+      }
+    },
+    {
+      "name": "11 - Logout Petugas (POST /api/auth/logout)",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api", "auth", "logout"] }
+      }
+    }
+  ]
+}
