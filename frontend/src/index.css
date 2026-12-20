@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #0F766E;
+    --color-primary-hover: #115E59;
+    --color-ring: #0D9488;
+    --color-bg: #F4FAF9;
+    --color-surface: #FFFFFF;
+    --color-ink: #134E4A;
+    --color-muted: #475569;
+    --color-border: #D3EAE6;
+    --color-accent: #C2410C;
+    --color-danger: #B91C1C;
+  }
+
+  html {
+    font-family: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Varela Round', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

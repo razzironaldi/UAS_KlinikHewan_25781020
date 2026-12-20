@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Arahkan semua permintaan /api/* ke front-controller PHP
+RewriteRule ^api(/.*)?$ api.php [QSA,L]
+
+# Jika file atau folder statis ada, layani langsung
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback SPA ke index.html
+RewriteRule ^ index.html [L]

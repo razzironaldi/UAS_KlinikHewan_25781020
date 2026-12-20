@@ -1,0 +1,14 @@
+# Secret environment files (JANGAN PERNAH COMMIT API KEY)
+.env
+.env.local
+.env.*.local
+
+# Node dependencies (frontend source & public build tetap di-commit agar siap jalan langsung)
+frontend/node_modules/
+node_modules/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.phpunit.result.cache
