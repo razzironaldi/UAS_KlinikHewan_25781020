@@ -269,7 +269,7 @@ export function VisitFormModal({ open, preselectedPatient, onClose, onSaved }) {
 
             {/* Body Scrollable */}
             <form onSubmit={handleSubmitVisit} noValidate className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
-              {/* Focusable Error Summary (ui-ux-pro-max accessibility) */}
+              {/* Ringkasan galat berfokus untuk aksesibilitas */}
               <AnimatePresence>
                 {formError && (
                   <motion.div
